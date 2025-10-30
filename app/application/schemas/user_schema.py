@@ -1,4 +1,3 @@
-# app/application/schemas/user_schema.py
 from pydantic import BaseModel, EmailStr, Field, validator
 from uuid import UUID
 from typing import Optional
@@ -11,7 +10,7 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
-    password: str = Field(..., min_length=8, max_length=100)
+    password: str = Field(..., min_length=8, max_length=72)
 
     @validator("password")
     def strong_password(cls, v):
@@ -24,7 +23,7 @@ class UserCreate(UserBase):
 
 class UserUpdate(BaseModel):
     email: Optional[EmailStr] = None
-    password: Optional[str] = Field(None, min_length=8, max_length=100)
+    password: Optional[str] = Field(None, min_length=8, max_length=72)
     birth_year: Optional[int] = None
     birth_place: Optional[str] = None
 
@@ -43,4 +42,4 @@ class UserRead(UserBase):
     uuid: UUID
 
     class Config:
-        from_attributes = True 
+        from_attributes = True
